@@ -1,0 +1,659 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ZIDANE's 7-Day Fat Loss & Hair Growth Protocol</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap');
+        body { font-family: 'Inter', sans-serif; }
+        .chart-container { 
+            position: relative; 
+            width: 100%; 
+            max-width: 500px; 
+            margin-left: auto; 
+            margin-right: auto; 
+            height: 300px; 
+            max-height: 400px; 
+        }
+        /* Custom scrollbar for checklist */
+        .custom-scroll::-webkit-scrollbar { width: 6px; }
+        .custom-scroll::-webkit-scrollbar-track { background: #f1f1f1; }
+        .custom-scroll::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 3px; }
+        .custom-scroll::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+        
+        /* Accessibility improvements */
+        button, label, [role="button"] { cursor: pointer; }
+        *:focus {
+            outline: 2px solid #10b981;
+            outline-offset: 2px;
+        }
+        
+        /* Hide scrollbar for tabs */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body class="bg-stone-50 text-stone-800">
+
+    <!-- Header / Hero -->
+    <header class="bg-white border-b border-stone-200 sticky top-0 z-50">
+        <div class="max-w-6xl mx-auto px-4 py-4 flex justify-between items-center">
+            <div>
+                <h1 class="text-xl font-bold text-stone-900">ZIDANE's Protocol</h1>
+                <p class="text-xs text-stone-500">Fat Loss • Muscle Gain • Thicker Hair</p>
+            </div>
+            <div class="hidden md:flex gap-6 text-sm font-medium text-stone-600">
+                <button onclick="scrollToSection('principles')" class="hover:text-emerald-600 transition cursor-pointer">Principles</button>
+                <button onclick="scrollToSection('planner')" class="hover:text-emerald-600 transition cursor-pointer">Weekly Schedule</button>
+                <button onclick="scrollToSection('cooking')" class="hover:text-emerald-600 transition cursor-pointer">Cooking</button>
+                <button onclick="scrollToSection('grocery')" class="hover:text-emerald-600 transition cursor-pointer">Grocery</button>
+            </div>
+            
+            <!-- Mobile Menu Button -->
+            <button id="mobile-menu" class="md:hidden text-stone-600 cursor-pointer" aria-label="Open menu">
+                ☰
+            </button>
+        </div>
+        
+        <!-- Mobile Navigation Dropdown -->
+        <div id="mobile-nav" class="hidden md:hidden absolute top-full left-0 right-0 bg-white border-b shadow-lg z-40">
+            <div class="flex flex-col p-4 space-y-3">
+                <button onclick="scrollToSection('principles')" class="text-left py-2 px-4 hover:bg-stone-50 rounded-lg cursor-pointer">Core Principles</button>
+                <button onclick="scrollToSection('planner')" class="text-left py-2 px-4 hover:bg-stone-50 rounded-lg cursor-pointer">Weekly Planner</button>
+                <button onclick="scrollToSection('cooking')" class="text-left py-2 px-4 hover:bg-stone-50 rounded-lg cursor-pointer">Cooking Methods</button>
+                <button onclick="scrollToSection('grocery')" class="text-left py-2 px-4 hover:bg-stone-50 rounded-lg cursor-pointer">Grocery List</button>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-6xl mx-auto px-4 py-8 space-y-12">
+
+        <!-- Intro Section -->
+        <section class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div class="md:col-span-2 bg-white p-6 rounded-xl shadow-sm border border-stone-100">
+                <h2 class="text-2xl font-bold mb-4 text-emerald-800">Your Daily Targets</h2>
+                <p class="mb-6 text-stone-600">This protocol is designed to put you in a caloric deficit (~1750 kcal) while keeping protein high (140g) for muscle retention and supplying specific micronutrients for hair health.</p>
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                    <div class="bg-stone-50 p-4 rounded-lg text-center border border-stone-200">
+                        <div class="text-2xl font-bold text-stone-800">1750</div>
+                        <div class="text-xs text-stone-500 uppercase tracking-wide">Calories</div>
+                    </div>
+                    <div class="bg-stone-50 p-4 rounded-lg text-center border border-stone-200">
+                        <div class="text-2xl font-bold text-emerald-600">140g+</div>
+                        <div class="text-xs text-stone-500 uppercase tracking-wide">Protein</div>
+                    </div>
+                    <div class="bg-stone-50 p-4 rounded-lg text-center border border-stone-200">
+                        <div class="text-2xl font-bold text-amber-600">2</div>
+                        <div class="text-xs text-stone-500 uppercase tracking-wide">Meals/Day</div>
+                    </div>
+                    <div class="bg-stone-50 p-4 rounded-lg text-center border border-stone-200">
+                        <div class="text-2xl font-bold text-blue-500">3-4L</div>
+                        <div class="text-xs text-stone-500 uppercase tracking-wide">Water</div>
+                    </div>
+                </div>
+            </div>
+            <div class="bg-emerald-50 p-6 rounded-xl border border-emerald-100 flex flex-col justify-center items-center text-center">
+                <h3 class="text-lg font-bold text-emerald-900 mb-2">Why This Works?</h3>
+                <p class="text-sm text-emerald-800 mb-4">Click below to see the nutrient logic.</p>
+                <div class="w-full bg-white rounded-lg p-2 shadow-sm text-left text-xs space-y-2">
+                    <div class="flex justify-between border-b border-stone-100 pb-1">
+                        <span class="font-bold text-amber-600">Eggs (Yolk)</span>
+                        <span>Biotin (Hair)</span>
+                    </div>
+                    <div class="flex justify-between border-b border-stone-100 pb-1">
+                        <span class="font-bold text-blue-600">Ilish/Pomfret</span>
+                        <span>Omega-3 (Scalp)</span>
+                    </div>
+                    <div class="flex justify-between border-b border-stone-100 pb-1">
+                        <span class="font-bold text-green-600">Spinach</span>
+                        <span>Iron (Roots)</span>
+                    </div>
+                    <div class="flex justify-between">
+                        <span class="font-bold text-orange-500">Carrots/Papaya</span>
+                        <span>Vitamin A (Sebum)</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Core Principles -->
+        <section id="principles">
+            <h2 class="text-xl font-bold mb-4 flex items-center gap-2">
+                <span class="bg-stone-800 text-white w-6 h-6 rounded-full flex items-center justify-center text-xs">1</span>
+                Core Principles
+            </h2>
+            <p class="text-stone-600 mb-6">The rules of engagement for your 7-day rotation.</p>
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+                <div class="bg-white p-5 rounded-lg border-l-4 border-red-500 shadow-sm hover:shadow-md transition cursor-pointer" tabindex="0" role="button" aria-label="Zero Sugar/Junk principle">
+                    <h3 class="font-bold text-stone-800 mb-2">Zero Sugar/Junk</h3>
+                    <p class="text-sm text-stone-600">Strict adherence to the ingredient list. No hidden calories.</p>
+                </div>
+                <div class="bg-white p-5 rounded-lg border-l-4 border-emerald-500 shadow-sm hover:shadow-md transition cursor-pointer" tabindex="0" role="button" aria-label="Volume Eating principle">
+                    <h3 class="font-bold text-stone-800 mb-2">Volume Eating</h3>
+                    <p class="text-sm text-stone-600">High weight of green veggies to fill the stomach without caloric density.</p>
+                </div>
+                <div class="bg-white p-5 rounded-lg border-l-4 border-amber-400 shadow-sm hover:shadow-md transition cursor-pointer" tabindex="0" role="button" aria-label="Hair Nutrient principle">
+                    <h3 class="font-bold text-stone-800 mb-2">The "Hair" Nutrient</h3>
+                    <p class="text-sm text-stone-600">Prioritizing Biotin (Eggs) and Omega-3s (Fish) daily.</p>
+                </div>
+                <div class="bg-white p-5 rounded-lg border-l-4 border-blue-400 shadow-sm hover:shadow-md transition cursor-pointer" tabindex="0" role="button" aria-label="Hydration principle">
+                    <h3 class="font-bold text-stone-800 mb-2">Hydration</h3>
+                    <p class="text-sm text-stone-600">3-4 Liters daily to digest fiber and hydrate hair follicles.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Interactive Weekly Planner -->
+        <section id="planner" class="bg-white rounded-2xl shadow-lg border border-stone-200 overflow-hidden">
+            <div class="bg-stone-900 text-white p-6">
+                <h2 class="text-2xl font-bold">Weekly Interactive Planner</h2>
+                <p class="text-stone-400 text-sm mt-1">Select a day to view the meal plan, weight breakdown, and nutrient focus.</p>
+            </div>
+
+            <!-- Day Selector -->
+            <div class="flex overflow-x-auto border-b border-stone-200 no-scrollbar">
+                <button onclick="loadDay(0)" class="day-btn flex-1 min-w-[100px] py-4 text-center font-medium text-sm hover:bg-stone-50 focus:outline-none transition border-b-2 border-transparent cursor-pointer" id="btn-0">Monday<br><span class="text-xs text-stone-400 font-normal">Chicken/Spinach</span></button>
+                <button onclick="loadDay(1)" class="day-btn flex-1 min-w-[100px] py-4 text-center font-medium text-sm hover:bg-stone-50 focus:outline-none transition border-b-2 border-transparent cursor-pointer" id="btn-1">Tuesday<br><span class="text-xs text-stone-400 font-normal">Eggs/Beans</span></button>
+                <button onclick="loadDay(2)" class="day-btn flex-1 min-w-[100px] py-4 text-center font-medium text-sm hover:bg-stone-50 focus:outline-none transition border-b-2 border-transparent cursor-pointer" id="btn-2">Wednesday<br><span class="text-xs text-stone-400 font-normal">Bhetki/Capsicum</span></button>
+                <button onclick="loadDay(3)" class="day-btn flex-1 min-w-[100px] py-4 text-center font-medium text-sm hover:bg-stone-50 focus:outline-none transition border-b-2 border-transparent cursor-pointer" id="btn-3">Thursday<br><span class="text-xs text-stone-400 font-normal">Stew/Carrots</span></button>
+                <button onclick="loadDay(4)" class="day-btn flex-1 min-w-[100px] py-4 text-center font-medium text-sm hover:bg-stone-50 focus:outline-none transition border-b-2 border-transparent cursor-pointer" id="btn-4">Friday<br><span class="text-xs text-stone-400 font-normal">Ilish/Greens</span></button>
+                <button onclick="loadDay(5)" class="day-btn flex-1 min-w-[100px] py-4 text-center font-medium text-sm hover:bg-stone-50 focus:outline-none transition border-b-2 border-transparent cursor-pointer" id="btn-5">Saturday<br><span class="text-xs text-stone-400 font-normal">Pomfret/Onion</span></button>
+                <button onclick="loadDay(6)" class="day-btn flex-1 min-w-[100px] py-4 text-center font-medium text-sm hover:bg-stone-50 focus:outline-none transition border-b-2 border-transparent cursor-pointer" id="btn-6">Sunday<br><span class="text-xs text-stone-400 font-normal">Recovery</span></button>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-0 lg:divide-x divide-stone-200">
+                
+                <!-- Meal Plan Content -->
+                <div class="lg:col-span-2 p-6 md:p-8 bg-stone-50">
+                    <div class="flex justify-between items-start mb-6">
+                        <div>
+                            <h3 id="day-title" class="text-2xl font-bold text-stone-800">Monday</h3>
+                            <p id="day-theme" class="text-emerald-600 font-medium">Iron Boost & High Protein</p>
+                        </div>
+                        <div class="text-right hidden sm:block">
+                            <span class="block text-xs text-stone-400 uppercase">Target</span>
+                            <span class="font-mono font-bold text-stone-600">Fat Loss + Hair</span>
+                        </div>
+                    </div>
+
+                    <!-- Meal 1 -->
+                    <div class="mb-6 bg-white p-5 rounded-xl border border-stone-200 shadow-sm">
+                        <div class="flex items-center gap-3 mb-3">
+                            <span class="bg-amber-100 text-amber-800 text-xs font-bold px-2 py-1 rounded">Meal 1 (12:00 PM)</span>
+                        </div>
+                        <ul id="meal-1-list" class="space-y-2 text-stone-700 text-sm">
+                            <!-- Populated by JS -->
+                        </ul>
+                    </div>
+
+                    <!-- Meal 2 -->
+                    <div class="bg-white p-5 rounded-xl border border-stone-200 shadow-sm">
+                        <div class="flex items-center gap-3 mb-3">
+                            <span class="bg-indigo-100 text-indigo-800 text-xs font-bold px-2 py-1 rounded">Meal 2 (8:00 PM)</span>
+                        </div>
+                        <ul id="meal-2-list" class="space-y-2 text-stone-700 text-sm">
+                             <!-- Populated by JS -->
+                        </ul>
+                        <p id="meal-note" class="mt-3 text-xs text-stone-500 italic border-t border-stone-100 pt-2"></p>
+                    </div>
+                </div>
+
+                <!-- Visualization Panel -->
+                <div class="bg-white p-6 md:p-8 flex flex-col gap-8">
+                    
+                    <!-- Chart 1: Volume Eating (Breakdown) -->
+                    <div>
+                        <h4 class="text-sm font-bold text-stone-900 uppercase tracking-wide mb-1">Plate Volume (Grams)</h4>
+                        <p class="text-xs text-stone-500 mb-4">Visualizing your total food intake by weight.</p>
+                        <div class="chart-container h-48">
+                            <canvas id="volumeChart"></canvas>
+                        </div>
+                    </div>
+
+                    <hr class="border-stone-100">
+
+                    <!-- Chart 2: Nutrient Focus (Radar) -->
+                    <div>
+                        <h4 class="text-sm font-bold text-stone-900 uppercase tracking-wide mb-1">Nutrient Focus</h4>
+                        <p class="text-xs text-stone-500 mb-4">Relative strength of hair & muscle nutrients today.</p>
+                        <div class="chart-container h-48">
+                            <canvas id="nutrientChart"></canvas>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- Cooking Section -->
+        <section id="cooking">
+            <h2 class="text-xl font-bold mb-4 flex items-center gap-2">
+                <span class="bg-stone-800 text-white w-6 h-6 rounded-full flex items-center justify-center text-xs">2</span>
+                Lazy Cooking Methods
+            </h2>
+            <p class="text-stone-600 mb-6">Use these three methods for 90% of your meals to keep it sustainable.</p>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- Method 1 -->
+                <div class="bg-white p-6 rounded-xl border border-stone-200 hover:border-amber-400 transition group cursor-pointer" tabindex="0" role="button" aria-label="Tawa Fry cooking method">
+                    <div class="w-10 h-10 bg-amber-50 rounded-full flex items-center justify-center text-amber-600 mb-4 group-hover:bg-amber-100">🔥</div>
+                    <h3 class="font-bold text-stone-800 mb-2">The "Tawa" Fry</h3>
+                    <p class="text-xs text-stone-500 uppercase font-bold mb-3">Best for: Fish, Chicken</p>
+                    <ol class="text-sm text-stone-600 list-decimal pl-4 space-y-2">
+                        <li>Rub protein with Salt, Turmeric, Ginger/Garlic Paste.</li>
+                        <li>Heat 1 tbsp oil on non-stick pan.</li>
+                        <li>Cook medium heat, 5-7 mins per side.</li>
+                    </ol>
+                </div>
+
+                <!-- Method 2 -->
+                <div class="bg-white p-6 rounded-xl border border-stone-200 hover:border-emerald-400 transition group cursor-pointer" tabindex="0" role="button" aria-label="One-Pot Stew cooking method">
+                    <div class="w-10 h-10 bg-emerald-50 rounded-full flex items-center justify-center text-emerald-600 mb-4 group-hover:bg-emerald-100">🍲</div>
+                    <h3 class="font-bold text-stone-800 mb-2">One-Pot Stew</h3>
+                    <p class="text-xs text-stone-500 uppercase font-bold mb-3">Best for: Chicken, Veg</p>
+                    <ol class="text-sm text-stone-600 list-decimal pl-4 space-y-2">
+                        <li>Throw Chicken, Carrots, Potatoes, Onions, crushed Ginger in cooker/pot.</li>
+                        <li>Add salt, pepper, water.</li>
+                        <li>Boil for 20 mins (or 2 whistles).</li>
+                        <li>Eat soup and solids.</li>
+                    </ol>
+                </div>
+
+                <!-- Method 3 -->
+                <div class="bg-white p-6 rounded-xl border border-stone-200 hover:border-blue-400 transition group cursor-pointer" tabindex="0" role="button" aria-label="Bhapa Steam cooking method">
+                    <div class="w-10 h-10 bg-blue-50 rounded-full flex items-center justify-center text-blue-600 mb-4 group-hover:bg-blue-100">💨</div>
+                    <h3 class="font-bold text-stone-800 mb-2">The "Bhapa" (Steam)</h3>
+                    <p class="text-xs text-stone-500 uppercase font-bold mb-3">Best for: Bhetki, Ilish, Eggs</p>
+                    <ol class="text-sm text-stone-600 list-decimal pl-4 space-y-2">
+                        <li>Mix fish/eggs with mustard paste (opt), onions, chili, salt in steel tiffin.</li>
+                        <li>Place closed box inside rice pot while rice cooks.</li>
+                        <li>Steam cooks it perfectly.</li>
+                    </ol>
+                </div>
+            </div>
+        </section>
+
+        <!-- Grocery List -->
+        <section id="grocery" class="bg-stone-100 rounded-2xl p-6 md:p-8">
+            <h2 class="text-xl font-bold mb-6 flex items-center gap-2">
+                <span class="bg-stone-800 text-white w-6 h-6 rounded-full flex items-center justify-center text-xs">3</span>
+                Weekly Grocery Checklist
+            </h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                
+                <!-- Protein -->
+                <div class="bg-white p-5 rounded-lg shadow-sm">
+                    <h3 class="font-bold text-stone-800 mb-3 border-b pb-2">Proteins</h3>
+                    <div class="space-y-2">
+                        <label class="flex items-center gap-3 cursor-pointer group">
+                            <input type="checkbox" class="w-4 h-4 text-emerald-600 rounded focus:ring-emerald-500 border-gray-300">
+                            <span class="text-sm text-stone-600 group-hover:text-stone-900">Chicken Breast: 1.5 - 1.6 kg</span>
+                        </label>
+                        <label class="flex items-center gap-3 cursor-pointer group">
+                            <input type="checkbox" class="w-4 h-4 text-emerald-600 rounded focus:ring-emerald-500 border-gray-300">
+                            <span class="text-sm text-stone-600 group-hover:text-stone-900">Bhetki: 500g</span>
+                        </label>
+                        <label class="flex items-center gap-3 cursor-pointer group">
+                            <input type="checkbox" class="w-4 h-4 text-emerald-600 rounded focus:ring-emerald-500 border-gray-300">
+                            <span class="text-sm text-stone-600 group-hover:text-stone-900">Ilish: 200g</span>
+                        </label>
+                        <label class="flex items-center gap-3 cursor-pointer group">
+                            <input type="checkbox" class="w-4 h-4 text-emerald-600 rounded focus:ring-emerald-500 border-gray-300">
+                            <span class="text-sm text-stone-600 group-hover:text-stone-900">Pomfret: 2 Medium</span>
+                        </label>
+                        <label class="flex items-center gap-3 cursor-pointer group">
+                            <input type="checkbox" class="w-4 h-4 text-emerald-600 rounded focus:ring-emerald-500 border-gray-300">
+                            <span class="text-sm text-stone-600 group-hover:text-stone-900">Eggs: 17 pieces</span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Veg -->
+                <div class="bg-white p-5 rounded-lg shadow-sm">
+                    <h3 class="font-bold text-stone-800 mb-3 border-b pb-2">Vegetables</h3>
+                    <div class="space-y-2">
+                        <label class="flex items-center gap-3 cursor-pointer group">
+                            <input type="checkbox" class="w-4 h-4 text-emerald-600 rounded focus:ring-emerald-500 border-gray-300">
+                            <span class="text-sm text-stone-600 group-hover:text-stone-900">Spinach (Palak): 800g</span>
+                        </label>
+                        <label class="flex items-center gap-3 cursor-pointer group">
+                            <input type="checkbox" class="w-4 h-4 text-emerald-600 rounded focus:ring-emerald-500 border-gray-300">
+                            <span class="text-sm text-stone-600 group-hover:text-stone-900">Green Beans: 700g</span>
+                        </label>
+                        <label class="flex items-center gap-3 cursor-pointer group">
+                            <input type="checkbox" class="w-4 h-4 text-emerald-600 rounded focus:ring-emerald-500 border-gray-300">
+                            <span class="text-sm text-stone-600 group-hover:text-stone-900">Carrots: 700g</span>
+                        </label>
+                        <label class="flex items-center gap-3 cursor-pointer group">
+                            <input type="checkbox" class="w-4 h-4 text-emerald-600 rounded focus:ring-emerald-500 border-gray-300">
+                            <span class="text-sm text-stone-600 group-hover:text-stone-900">Potatoes: 700g</span>
+                        </label>
+                        <label class="flex items-center gap-3 cursor-pointer group">
+                            <input type="checkbox" class="w-4 h-4 text-emerald-600 rounded focus:ring-emerald-500 border-gray-300">
+                            <span class="text-sm text-stone-600 group-hover:text-stone-900">Capsicum: 150g</span>
+                        </label>
+                        <label class="flex items-center gap-3 cursor-pointer group">
+                            <input type="checkbox" class="w-4 h-4 text-emerald-600 rounded focus:ring-emerald-500 border-gray-300">
+                            <span class="text-sm text-stone-600 group-hover:text-stone-900">Onions: 500g</span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Fruit & Staples -->
+                <div class="bg-white p-5 rounded-lg shadow-sm">
+                    <h3 class="font-bold text-stone-800 mb-3 border-b pb-2">Fruit & Staples</h3>
+                    <div class="space-y-2">
+                        <label class="flex items-center gap-3 cursor-pointer group">
+                            <input type="checkbox" class="w-4 h-4 text-emerald-600 rounded focus:ring-emerald-500 border-gray-300">
+                            <span class="text-sm text-stone-600 group-hover:text-stone-900">Apples: 4 Medium</span>
+                        </label>
+                        <label class="flex items-center gap-3 cursor-pointer group">
+                            <input type="checkbox" class="w-4 h-4 text-emerald-600 rounded focus:ring-emerald-500 border-gray-300">
+                            <span class="text-sm text-stone-600 group-hover:text-stone-900">Papaya: 1 Large</span>
+                        </label>
+                        <label class="flex items-center gap-3 cursor-pointer group">
+                            <input type="checkbox" class="w-4 h-4 text-emerald-600 rounded focus:ring-emerald-500 border-gray-300">
+                            <span class="text-sm text-stone-600 group-hover:text-stone-900">Rice</span>
+                        </label>
+                        <label class="flex items-center gap-3 cursor-pointer group">
+                            <input type="checkbox" class="w-4 h-4 text-emerald-600 rounded focus:ring-emerald-500 border-gray-300">
+                            <span class="text-sm text-stone-600 group-hover:text-stone-900">Ginger & Garlic</span>
+                        </label>
+                        <label class="flex items-center gap-3 cursor-pointer group">
+                            <input type="checkbox" class="w-4 h-4 text-emerald-600 rounded focus:ring-emerald-500 border-gray-300">
+                            <span class="text-sm text-stone-600 group-hover:text-stone-900">Mustard/Olive Oil</span>
+                        </label>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-stone-900 text-stone-400 py-8 text-center text-sm">
+        <p>ZIDANE's Interactive Protocol generated based on 7-Day Fat Loss & Hair Growth Plan.</p>
+        <p class="mt-2">Consult a doctor before starting any strict diet.</p>
+    </footer>
+
+    <script>
+        // Data Structure mirroring the provided plan
+        const weekData = [
+            {
+                day: "Monday",
+                theme: "Chicken & Spinach (Iron Boost)",
+                meal1: [
+                    "250g Chicken Breast (Cubed, stir-fry)",
+                    "100g Potato (Boiled/Cubed)",
+                    "200g Spinach (Steamed/Sautéed)",
+                    "20g Ginger",
+                    "Fruit: 1 Medium Apple (150g)"
+                ],
+                meal2: [
+                    "200g Chicken Breast (Grilled)",
+                    "150g Cooked Rice",
+                    "100g Onion & Cucumber Salad"
+                ],
+                note: "",
+                // Composition: Veg/Fruit (Fiber), Protein Source, Carbs (Rice/Potato)
+                composition: [350, 450, 250], // Veg+Fruit, Protein, Carbs (Potato+Rice)
+                // Scores: Protein, Biotin, Omega3, Iron, VitA
+                scores: [90, 20, 10, 90, 40] 
+            },
+            {
+                day: "Tuesday",
+                theme: "Eggs & Beans (Biotin Power)",
+                meal1: [
+                    "4 Whole Eggs (Must eat yolks)",
+                    "150g Carrots (Sticks)",
+                    "150g Green Beans (Stir-fried)",
+                    "Fruit: 200g Papaya (Cubes)"
+                ],
+                meal2: [
+                    "3 Whole Eggs (Curry)",
+                    "200g Cooked Rice",
+                    "200g Spinach (Sautéed)",
+                    "50g Onion"
+                ],
+                note: "Yolks are crucial for Biotin today.",
+                composition: [750, 350, 200], // Veg/Fruit: 150+150+200+200+50, Protein: 7 eggs (~350g weight eq), Carbs: 200
+                scores: [60, 100, 40, 60, 90]
+            },
+            {
+                day: "Wednesday",
+                theme: "Bhetki & Capsicum (Lean Protein)",
+                meal1: [
+                    "250g Bhetki Fish (Steamed/Fried)",
+                    "150g Potato (Mashed)",
+                    "150g Capsicum (Stir-fried)",
+                    "Fruit: 1 Medium Apple (150g)"
+                ],
+                meal2: [
+                    "200g Bhetki Fish (Ginger Stew)",
+                    "150g Cooked Rice",
+                    "100g Green Beans (In stew)",
+                    "20g Garlic"
+                ],
+                note: "Light proteins today for digestion.",
+                composition: [420, 450, 300], // Veg: 150+150+100+20, Protein: 450, Carb: 150+150
+                scores: [80, 20, 50, 30, 80] // Capsicum high Vit C
+            },
+            {
+                day: "Thursday",
+                theme: "Chicken Stew & Carrots (Gut Health)",
+                meal1: [
+                    "250g Chicken Breast (Stewed)",
+                    "150g Carrots (In stew)",
+                    "100g Green Beans (In stew)",
+                    "100g Cooked Rice",
+                    "Fruit: 1 Medium Apple (150g)"
+                ],
+                meal2: [
+                    "200g Chicken Breast (Pan-roasted)",
+                    "200g Potato (Roasted)",
+                    "200g Spinach (Garlic Sauté)"
+                ],
+                note: "Stew helps gut lining absorption.",
+                composition: [600, 450, 300], // Veg: 150+100+150+200, Protein: 450, Carb: 100+200
+                scores: [90, 30, 10, 70, 80]
+            },
+            {
+                day: "Friday",
+                theme: "Ilish & Greens (Omega-3 Feast)",
+                meal1: [
+                    "200g Ilish Fish (Steamed)",
+                    "100g Cooked Rice",
+                    "200g Green Beans (Steamed)",
+                    "Fruit: 200g Papaya"
+                ],
+                meal2: [
+                    "3 Whole Eggs (Scramble)",
+                    "200g Carrots (Soup)",
+                    "150g Spinach",
+                    "No Rice (Fish fat + Eggs energy)"
+                ],
+                note: "Lower carbs today to account for healthy fats in Ilish.",
+                composition: [750, 350, 100], // Veg: 200+200+200+150, Protein: 200+150(eggs), Carb: 100
+                scores: [70, 70, 100, 70, 90]
+            },
+            {
+                day: "Saturday",
+                theme: "Pomfret & Onions (Muscle Building)",
+                meal1: [
+                    "2 Medium Pomfrets (~300g)",
+                    "150g Cooked Rice",
+                    "100g Onion Salad",
+                    "Fruit: 1 Medium Apple"
+                ],
+                meal2: [
+                    "200g Chicken Breast (Keema)",
+                    "150g Green Beans (Chopped)",
+                    "100g Potato (Cubed)",
+                    "20g Ginger/Garlic"
+                ],
+                note: "High protein intake for muscle repair.",
+                composition: [420, 500, 250], // Veg: 100+150+150+20, Protein: 500, Carb: 150+100
+                scores: [100, 30, 80, 40, 40]
+            },
+            {
+                day: "Sunday",
+                theme: "Recovery Mix",
+                meal1: [
+                    "3 Whole Eggs (Boiled)",
+                    "150g Cooked Rice",
+                    "150g Potato (Mashed)",
+                    "100g Spinach",
+                    "Fruit: 200g Papaya"
+                ],
+                meal2: [
+                    "250g Chicken Breast (Curry)",
+                    "150g Carrots (Steamed)",
+                    "150g Green Beans (Steamed)"
+                ],
+                note: "Balanced macros for the week ahead.",
+                composition: [600, 400, 300], // Veg: 100+200+150+150, Protein: 150+250, Carb: 150+150
+                scores: [80, 60, 30, 60, 70]
+            }
+        ];
+
+        let volumeChartInstance = null;
+        let nutrientChartInstance = null;
+
+        // Mobile menu functionality
+        document.getElementById('mobile-menu').addEventListener('click', function() {
+            const mobileNav = document.getElementById('mobile-nav');
+            mobileNav.classList.toggle('hidden');
+        });
+
+        // Close mobile menu when clicking outside
+        document.addEventListener('click', function(event) {
+            const mobileNav = document.getElementById('mobile-nav');
+            const mobileMenu = document.getElementById('mobile-menu');
+            if (!mobileNav.contains(event.target) && !mobileMenu.contains(event.target) && !mobileNav.classList.contains('hidden')) {
+                mobileNav.classList.add('hidden');
+            }
+        });
+
+        function loadDay(index) {
+            const data = weekData[index];
+
+            // Update Text Content
+            document.getElementById('day-title').textContent = data.day;
+            document.getElementById('day-theme').textContent = data.theme;
+            
+            // Populate lists
+            const list1 = document.getElementById('meal-1-list');
+            const list2 = document.getElementById('meal-2-list');
+            list1.innerHTML = data.meal1.map(item => `<li class="flex items-start gap-2"><span class="text-emerald-500 mt-1">●</span>${item}</li>`).join('');
+            list2.innerHTML = data.meal2.map(item => `<li class="flex items-start gap-2"><span class="text-indigo-500 mt-1">●</span>${item}</li>`).join('');
+            
+            document.getElementById('meal-note').textContent = data.note;
+
+            // Update Tabs Styling
+            document.querySelectorAll('.day-btn').forEach((btn, i) => {
+                if (i === index) {
+                    btn.classList.add('border-emerald-500', 'bg-stone-50', 'text-emerald-700');
+                    btn.classList.remove('border-transparent');
+                } else {
+                    btn.classList.remove('border-emerald-500', 'bg-stone-50', 'text-emerald-700');
+                    btn.classList.add('border-transparent');
+                }
+            });
+
+            updateCharts(data);
+            
+            // Close mobile menu if open
+            document.getElementById('mobile-nav').classList.add('hidden');
+        }
+
+        function updateCharts(data) {
+            // Volume Chart (Doughnut)
+            const ctxVol = document.getElementById('volumeChart').getContext('2d');
+            
+            if (volumeChartInstance) volumeChartInstance.destroy();
+
+            volumeChartInstance = new Chart(ctxVol, {
+                type: 'doughnut',
+                data: {
+                    labels: ['Veg/Fruit (Vol)', 'Protein Source', 'Carbs (Rice/Pot)'],
+                    datasets: [{
+                        data: data.composition,
+                        backgroundColor: ['#10b981', '#f59e0b', '#3b82f6'],
+                        borderWidth: 0,
+                        hoverOffset: 10
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { position: 'right', labels: { boxWidth: 10, font: { size: 10 } } },
+                        tooltip: { callbacks: { label: function(c) { return ' ' + c.raw + 'g'; } } }
+                    },
+                    cutout: '65%'
+                }
+            });
+
+            // Nutrient Chart (Radar)
+            const ctxNut = document.getElementById('nutrientChart').getContext('2d');
+            
+            if (nutrientChartInstance) nutrientChartInstance.destroy();
+
+            nutrientChartInstance = new Chart(ctxNut, {
+                type: 'radar',
+                data: {
+                    labels: ['Protein', 'Biotin (Hair)', 'Omega-3', 'Iron', 'Vit A/C'],
+                    datasets: [{
+                        label: 'Day Focus Score',
+                        data: data.scores,
+                        fill: true,
+                        backgroundColor: 'rgba(16, 185, 129, 0.2)',
+                        borderColor: '#10b981',
+                        pointBackgroundColor: '#10b981',
+                        pointBorderColor: '#fff',
+                        pointHoverBackgroundColor: '#fff',
+                        pointHoverBorderColor: '#10b981'
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        r: {
+                            angleLines: { color: '#e5e7eb' },
+                            grid: { color: '#e5e7eb' },
+                            pointLabels: { font: { size: 10, weight: 'bold' }, color: '#4b5563' },
+                            suggestedMin: 0,
+                            suggestedMax: 100,
+                            ticks: { display: false }
+                        }
+                    },
+                    plugins: {
+                        legend: { display: false }
+                    }
+                }
+            });
+        }
+
+        function scrollToSection(id) {
+            document.getElementById(id).scrollIntoView({ behavior: 'smooth' });
+            
+            // Close mobile menu if open
+            document.getElementById('mobile-nav').classList.add('hidden');
+        }
+
+        // Initialize with Monday
+        window.onload = () => loadDay(0);
+
+    </script>
+</body>
+</html>
